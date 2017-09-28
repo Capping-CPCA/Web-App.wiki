@@ -1,1 +1,11 @@
-Welcome to the Web-App wiki!
+# Welcome to the Web-App wiki!
+
+### [Server Set-Up](https://github.com/Capping-CPCA/Web-App/wiki/Server-Set-Up)
+
+Provides a description of how to set up the application on an Apache server. While the application is actually going to be run on an IIS server, this is helpful for your local machines.
+
+*TODO: Add documentation for IIS configuration*
+
+### [How to add a new page](https://github.com/Capping-CPCA/Web-App/wiki/Adding-New-Pages)
+
+This page will help give direction to the process in creating a new page. Also contains common functions that can be used on these pages. Feel free to add something that I might be missing.
