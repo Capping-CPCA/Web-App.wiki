@@ -70,11 +70,11 @@ Currently in the `bootstrap.php` file the user password for the database is just
 If you get this error message when running the application:
 
 ```
-Warning: pg_connect(): Unable to connect to PostgreSQL server: missing "=" after "password]" in connection info string in C:\Program Files (x86)\EasyPHP-Devserver-16.1\eds-www\core\database\Database.php on line 36
+Warning: pg_connect(): Unable to connect to PostgreSQL server: missing "=" after "password]" in connection info string in C:\..\core\database\Database.php on line 36
 
-Warning: pg_last_error(): No PostgreSQL link opened yet in C:\Program Files (x86)\EasyPHP-Devserver-16.1\eds-www\core\database\Database.php on line 37
+Warning: pg_last_error(): No PostgreSQL link opened yet in C:\..\core\database\Database.php on line 37
 
-Warning: pg_last_error(): supplied resource is not a valid PostgreSQL link resource in C:\Program Files (x86)\EasyPHP-Devserver-16.1\eds-www\core\database\Database.php on line 37
+Warning: pg_last_error(): supplied resource is not a valid PostgreSQL link resource in C:\..\core\database\Database.php on line 37
 Could not connect:
 ```
 
