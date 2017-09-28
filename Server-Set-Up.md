@@ -63,3 +63,29 @@ extension=php_pgsql.dll         ;uncomment this line
 ```
 
 Then you need to copy PHP's `libpq.dll` into Apache's `bin/` directory.
+
+### Add Database User Password
+
+Currently in the `bootstrap.php` file the user password for the database is just a placeholder for security reasons.
+If you get this error message when running the application:
+
+```
+Warning: pg_connect(): Unable to connect to PostgreSQL server: missing "=" after "password]" in connection info string in C:\Program Files (x86)\EasyPHP-Devserver-16.1\eds-www\core\database\Database.php on line 36
+
+Warning: pg_last_error(): No PostgreSQL link opened yet in C:\Program Files (x86)\EasyPHP-Devserver-16.1\eds-www\core\database\Database.php on line 37
+
+Warning: pg_last_error(): supplied resource is not a valid PostgreSQL link resource in C:\Program Files (x86)\EasyPHP-Devserver-16.1\eds-www\core\database\Database.php on line 37
+Could not connect:
+```
+
+then you need to add in the password. It is shown here in the `bootstrap.php` file:
+
+```php
+...
+ 
+$db = new Database('10.11.12.21', '5432',
+    'postgres', '[actual password]', // replace with actual password
+    'New_DB');
+ 
+...
+```
