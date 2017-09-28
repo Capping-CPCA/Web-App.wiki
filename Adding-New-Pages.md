@@ -1,14 +1,14 @@
-### Creating Pages
+# Creating Pages
 
-**Naming Convention**
+### Naming Convention
 
 | Type | Convention | Example |
 |:---- |:---------- |:------- |
 | **Directory** | Lowercase, Hyphenated | `agency-requests/` |
-| **Pages** | Lowercase, Underscored | `curriculum_view.php` |
+| **Pages** | Lowercase, Underscored | `curricula_view.php` |
 | **Classes** | Upper Camel Case | `ViewLoader.php` |
 
-**HTML/PHP Page Content**
+### HTML/PHP Page Content
 
 Each page should follow the format below and placed in the `view/` directory. If there are multiple pages you are creating that should logically be grouped together, add them into a sub-folder within the `view/` directory.
 
@@ -20,7 +20,65 @@ Each page should follow the format below and placed in the `view/` directory. If
 <?php include('footer.php'); ?>
 ```
 
-**Require Login**
+### Routes
+
+Each page has a specific route assigned to it. This is located in the `routes.php` file. 
+To add a new route add a line to the file like the following:
+
+```php
+$router->add('/new-page', 'new_page.php', 'New Page Title');
+#                [1]           [2]              [3]
+```
+
+> [1] - The URI to use that redirects to the given page
+
+> [2] - The path to the PHP file (the base directory is `views/`). So putting `new_page.php` really is `views/new_page.php`
+
+> [3] - The title displayed when the page is loaded
+
+### Using route parameters
+
+A route parameter is anything after the main route in the URL. For example: if my route is `/curricula/view/1`, the main route is `/curricula`, the parameters are `view` and `1`.
+
+The `Router` handles the main route, but you individually handle the parameters.
+
+**Add Global Variables**
+
+At the top of the PHP file add the following:
+```php
+global $params, $route, $view;
+```
+
+* `$params` - this holds an array of the URL parameters (doesn't contain the '/')
+  * If the URL is `/curricula/view/1`, then `$params[0]` is "view"
+* `$route` - the current route that `Router` determined was to be displayed (what you created in `routes.php`)
+  * `$route` has attributes "file", "title", "params", and "url"
+  * *NOTE: `$route['params']` is the same as `$params`*
+* `$view` - the `View` object created in `bootstrap.php`
+
+**Use `$params` to alter page logic**
+
+The parameters can be useful for switching between pages. For example, the base page for `curricula` manages all of the other `view`, `create`, `edit`, and `archive` pages. It does this through the route `$params`.
+
+```php
+if (!empty($params) && $params[0] == 'view') {          # /curricula/view
+    $view->display('curricula/curricula_view.php');
+}
+else if (!empty($params) && $params[0] == 'edit') {     # /curricula/edit
+    $view->display('curricula/curricula_modify.php');
+}
+else if (!empty($params) && $params[0] == 'create') {   # /curricula/create
+    $view->display('curricula/curricula_modify.php');
+}
+else if (!empty($params) && $params[0] == 'archive') {  # /curricula/archive
+    $view->display('curricula/curricula_archive.php');
+}
+else {                                                  # /curricula
+    # HTML markup for base page
+}
+```
+
+### Require Login
 
 If you want to make a page one that requires a user to log in, put `authorizedPage();` above the header include. Ex:
 
@@ -34,7 +92,7 @@ include('header.php');
 
 ```
 
-**Page Authorization**
+### Page Authorization
 
 If you would like to be more specific in the user roles that can view the page, use the `requireRole()` function.
 This example only will allow `Admin` and `SuperAdmin`:
@@ -53,7 +111,7 @@ Use the bitwise OR operator (`|`) to allow more roles to a page.
 
 Similarly, you can use `preventRole()` to prevent the specified roles. (Helpful when `requireRole()` becomes long).
 
-**Check for Role**
+### Check for Role
 
 If you want to only display a chunk of HTML if the user has a specific role, use the `hasRole()` function.
 This example will only allow `User` and `Admin`:
@@ -64,13 +122,4 @@ if (hasRole(Role::User | Role::Admin)) {
     echo '<p>Has proper roles!</p>';
 }
 ?>
-```
-
-**Routes**
-
-Each page has a specific route assigned to it. This is located in the `routes.php` file. 
-To add a new route add a line to the file like the following:
-
-```php
-$router->add('/new-page', 'new-page.php', 'New Page Title');
 ```
