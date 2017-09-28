@@ -1,8 +1,16 @@
 ### Creating Pages
 
+**Naming Convention**
+
+| Type | Convention | Example |
+|:---- |:---------- |:------- |
+| **Directory** | Lowercase, Hyphenated | `agency-requests/` |
+| **Pages** | Lowercase, Underscored | `curriculum_view.php` |
+| **Classes** | Upper Camel Case | `ViewLoader.php` |
+
 **HTML/PHP Page Content**
 
-Each page should follow the format below and placed in the `view/` directory.
+Each page should follow the format below and placed in the `view/` directory. If there are multiple pages you are creating that should logically be grouped together, add them into a sub-folder within the `view/` directory.
 
 ```php
 <?php include('header.php'); ?>
