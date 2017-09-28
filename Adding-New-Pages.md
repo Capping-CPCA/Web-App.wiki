@@ -8,6 +8,7 @@
 | **Pages** | Lowercase, Underscored | `curricula_view.php` |
 | **Classes** | Upper Camel Case | `ViewLoader.php` |
 
+---
 ### HTML/PHP Page Content
 
 Each page should follow the format below and placed in the `view/` directory. If there are multiple pages you are creating that should logically be grouped together, add them into a sub-folder within the `view/` directory.
@@ -20,6 +21,7 @@ Each page should follow the format below and placed in the `view/` directory. If
 <?php include('footer.php'); ?>
 ```
 
+---
 ### Routes
 
 Each page has a specific route assigned to it. This is located in the `routes.php` file. 
@@ -36,7 +38,8 @@ $router->add('/new-page', 'new_page.php', 'New Page Title');
 
 > [3] - The title displayed when the page is loaded
 
-### Using route parameters
+---
+### Route Parameters
 
 A route parameter is anything after the main route in the URL. For example: if my route is `/curricula/view/1`, the main route is `/curricula`, the parameters are `view` and `1`.
 
@@ -56,7 +59,7 @@ global $params, $route, $view;
   * *NOTE: `$route['params']` is the same as `$params`*
 * `$view` - the `View` object created in `bootstrap.php`
 
-**Use `$params` to alter page logic**
+**Use $params to alter page logic**
 
 The parameters can be useful for switching between pages. For example, the base page for `curricula` manages all of the other `view`, `create`, `edit`, and `archive` pages. It does this through the route `$params`.
 
@@ -78,6 +81,11 @@ else {                                                  # /curricula
 }
 ```
 
+The `$view->display('path/to/page.php');` function displays the PHP file at the given path. Just like the routes, this path is based from the `views/` directory. So, `page.php` is really `views/page.php`.
+
+You do not have to use the `$view->display()` function and can just put the HTML in the if-statements. This just makes the file look cleaner and easier to read.
+
+---
 ### Require Login
 
 If you want to make a page one that requires a user to log in, put `authorizedPage();` above the header include. Ex:
@@ -91,7 +99,7 @@ include('header.php');
 ...
 
 ```
-
+---
 ### Page Authorization
 
 If you would like to be more specific in the user roles that can view the page, use the `requireRole()` function.
@@ -111,6 +119,7 @@ Use the bitwise OR operator (`|`) to allow more roles to a page.
 
 Similarly, you can use `preventRole()` to prevent the specified roles. (Helpful when `requireRole()` becomes long).
 
+---
 ### Check for Role
 
 If you want to only display a chunk of HTML if the user has a specific role, use the `hasRole()` function.
