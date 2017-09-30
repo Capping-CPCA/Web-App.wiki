@@ -2,7 +2,7 @@
 
 ## Important Information
 
-Please note that all styling on the page uses [Bootstrap 4](https://v4-alpha.getbootstrap.com/getting-started/introduction/). If you are currently using Bootstrap 3, use this [migration guide](http://getbootstrap.com/docs/4.0/migration/) to convert you're HTML to Bootstrap 4.
+Please note that all styling on the page uses [Bootstrap 4](https://v4-alpha.getbootstrap.com/getting-started/introduction/). If you are currently using Bootstrap 3, use this [migration guide](http://getbootstrap.com/docs/4.0/migration/) to convert your HTML to Bootstrap 4.
 
 ### Naming Convention
 
