@@ -66,26 +66,18 @@ Then you need to copy PHP's `libpq.dll` into Apache's `bin/` directory.
 
 ### Add Database User Password
 
-Currently in the `bootstrap.php` file the user password for the database is just a placeholder for security reasons.
-If you get this error message when running the application:
+The configuration for the database is found in the `core/database/db_config.ini` file. Just change the password and settings to connect to the database of your choosing.
 
-```
-Warning: pg_connect(): Unable to connect to PostgreSQL server: missing "=" after "password]" in connection info string in C:\..\core\database\Database.php on line 36
+The file looks like this:
 
-Warning: pg_last_error(): No PostgreSQL link opened yet in C:\..\core\database\Database.php on line 37
+```ini
+; This configuration file is used to configure the settings
+; for the database connection
 
-Warning: pg_last_error(): supplied resource is not a valid PostgreSQL link resource in C:\..\core\database\Database.php on line 37
-Could not connect:
-```
-
-then you need to add in the password. It is shown here in the `bootstrap.php` file:
-
-```php
-...
- 
-$db = new Database('10.11.12.21', '5432',
-    'postgres', '[actual password]', // replace with actual password
-    'New_DB');
- 
-...
+[connection_settings]
+host = 10.11.12.21
+port = 5432
+user = postgres
+pass = [Actual Password]
+dbname = New_DB
 ```
