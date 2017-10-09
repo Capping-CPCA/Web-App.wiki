@@ -66,7 +66,7 @@ Then you need to copy PHP's `libpq.dll` into Apache's `bin/` directory.
 
 ### Add Database User Password
 
-The configuration for the database is found in the `core/database/db_config.ini` file. Just change the password and settings to connect to the database of your choosing.
+The configuration for the database is found in the `core/database/db_config.ini` file. This file will not be here when you pull from develop. Please create this file. It is ignored by the `.gitignore` so everyone doesn't commit their own settings. Just change the password and settings to connect to the database of your choosing.
 
 The file looks like this:
 
