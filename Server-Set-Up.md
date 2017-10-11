@@ -51,6 +51,11 @@ DocumentRoot "path/to/base/directory/public"            # change this
 Edit the `php.ini` file to include the postgres DLLs
 
 ```ini
+ 
+...
+ 
+extension=php_ldap.dll          ;uncomment this line
+ 
 ...
  
 ;extension=php_pdo_odbc.dll
