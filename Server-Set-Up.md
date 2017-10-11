@@ -67,7 +67,7 @@ extension=php_pgsql.dll         ;uncomment this line
 ...
 ```
 
-Then you need to copy PHP's `libpq.dll` into Apache's `bin/` directory.
+Then you need to copy PHP's `libpq.dll` and `libsasl.dll` into Apache's `bin/` directory.
 
 ### Add Database User Password
 
