@@ -13,6 +13,23 @@ Please note that all styling on the page uses [Bootstrap 4](https://v4-alpha.get
 | **Classes** | Upper Camel Case | `ViewLoader.php` |
 
 ---
+
+### Comment Header
+
+```php
+/**
+ * PEP Capping 2017 Algozzine's Class
+ *
+ * [short description]
+ *
+ * [long description]
+ *
+ * @author [your name]
+ * @copyright 2017 Marist College
+ * @version [version number]
+ */
+```
+
 ### HTML/PHP Page Content
 
 Each page should follow the format below and placed in the `view/` directory. If there are multiple pages you are creating that should logically be grouped together, add them into a sub-folder within the `view/` directory.
