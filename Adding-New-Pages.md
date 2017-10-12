@@ -27,6 +27,7 @@ Please note that all styling on the page uses [Bootstrap 4](https://v4-alpha.get
  * @author [your name]
  * @copyright 2017 Marist College
  * @version [version number]
+ * @since [initial version number]
  */
 ```
 
