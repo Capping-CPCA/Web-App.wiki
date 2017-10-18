@@ -108,38 +108,31 @@ The `$view->display('path/to/page.php');` function displays the PHP file at the 
 You do not have to use the `$view->display()` function and can just put the HTML in the if-statements. This just makes the file look cleaner and easier to read.
 
 ---
-### Require Login
-
-If you want to make a page one that requires a user to log in, put `authorizedPage();` above the header include. Ex:
-
-```php
-<?php 
-authorizedPage();
-include('header.php'); 
-?>
-
-...
-
-```
----
 ### Page Authorization
 
-If you would like to be more specific in the user roles that can view the page, use the `requireRole()` function.
-This example only will allow `Admin` and `SuperAdmin`:
+To require a page to have authorization for specific users, you'll have to update the `page_permissions.ini` file. This file contains all of the routes and their respective permissions.
 
-```php
-<?php 
-requireRole(Role::Admin | Role::SuperAdmin);
-include('header.php'); 
-?>
+The format of each entry is `/route = (ALLOW | DENY) (permission-list | * | auth)`.
 
-...
+#### Examples
 
-```
+These examples show the different uses with `ALLOW` and `DENY` part.
 
-Use the bitwise OR operator (`|`) to allow more roles to a page.
+| Example | Comment |
+|:------- |:------- |
+| `/example = ALLOW *` | Allows all connections |
+| `/example = ALLOW auth` | Allows authenticated connections (logged in) |
+| `/example = ALLOW Administrator Superuser` | Allows both the `Administrator` and `Superuser` roles |
+| `/example = DENY *` | Denies all connections |
+| `/example = DENY Facilitator` | Denies the `Facilitator` role |
 
-Similarly, you can use `preventRole()` to prevent the specified roles. (Helpful when `requireRole()` becomes long).
+These example show the different uses in the route-part of the permission.
+
+| Example | Comment |
+|:------- |:------- |
+| `/example = ALLOW *` | Match `/example` exactly |
+| `/example/* = ALLOW *` | Match `/example/../`, exactly 2 parts to URL |
+| `/example/** = ALLOW *` | Match `/example/..`, match first part, any other part doesn't matter |
 
 ---
 ### Check for Role
