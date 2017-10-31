@@ -71,6 +71,8 @@ Then you need to copy PHP's `libpq.dll` and `libsasl.dll` into Apache's `bin/` d
 
 ### Add Database User Password
 
+**v0.1.x**
+
 The configuration for the database is found in the `core/database/db_config.ini` file. This file will not be here when you pull from develop. Please create this file. It is ignored by the `.gitignore` so everyone doesn't commit their own settings. Just change the password and settings to connect to the database of your choosing.
 
 The file looks like this:
@@ -85,4 +87,25 @@ port = 5432
 user = postgres
 pass = [Actual Password]
 dbname = New_DB
+```
+
+**v0.2 and higher**
+
+The configuration file is located in the base directory and named `config.ini`. The `db_config.ini` file no longer exists. Just like above, you need to create this file since it is in the `.gitignore`.
+
+```ini
+; This configuration file is used to configure the settings
+; for the system
+
+[database]
+host = localhost
+port = 5432
+user = postgres
+pass = [Actual Password]
+dbname = postgres
+
+[ldap]
+host = 10.11.12.27
+port = 389
+user_domain = @thecpca.com
 ```
