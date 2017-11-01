@@ -14,6 +14,6 @@ This page will help give direction to the process in creating a new page. Also c
 
 This page steps through the process of adding code to the repository through your own branch. If you would like to add a feature or enhancement, follow these steps.
 
-### [Style Guide](https://github.com/Capping-CPCA/Web-App/wiki/Project-Management)
+### [Style Guide](https://github.com/Capping-CPCA/Web-App/wiki/Style-Guide)
 
 This page gives you all of the information about how your pages should be styled in order to meet the UI standards
