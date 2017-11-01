@@ -98,7 +98,7 @@ The configuration file is located in the base directory and named `config.ini`. 
 ; for the system
 
 [database]
-host = localhost
+host = 10.11.12.21
 port = 5432
 user = postgres
 pass = [Actual Password]
