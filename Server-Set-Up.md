@@ -102,7 +102,7 @@ host = localhost
 port = 5432
 user = postgres
 pass = [Actual Password]
-dbname = postgres
+dbname = New_DB
 
 [ldap]
 host = 10.11.12.27
