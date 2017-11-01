@@ -20,4 +20,4 @@ This page gives you all of the information about how your pages should be styled
 
 ### [Server List](https://github.com/Capping-CPCA/Web-App/wiki/Server-List)
 
-This page has a list of all of the servers currently running the application with their uses and which version of the code they are currently running.  To find what each version includes, please reference [our releases](https://github.com/Capping-CPCA/Web-App/releases).
+This page has a list of all of the servers currently running the application with their uses and which version of the code they are currently running.  To find out what each version includes, please reference [our releases](https://github.com/Capping-CPCA/Web-App/releases).
