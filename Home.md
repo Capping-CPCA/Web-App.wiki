@@ -17,3 +17,7 @@ This page steps through the process of adding code to the repository through you
 ### [Style Guide](https://github.com/Capping-CPCA/Web-App/wiki/Style-Guide)
 
 This page gives you all of the information about how your pages should be styled in order to meet the UI standards
+
+### [Server List](https://github.com/Capping-CPCA/Web-App/wiki/Server-List)
+
+This page has a list of all of the servers currently running the application with their uses and which version of the code they are currently running.  To find what each version includes, please reference [our releases](https://github.com/Capping-CPCA/Web-App/releases).
