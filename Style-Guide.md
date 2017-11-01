@@ -1,5 +1,3 @@
-# Style Guide
-
 The most important part of this application is that it is user friendly.  We want to make sure that this system is easy to follow by reducing confusion.  To do this, we are going to be enforcing a certain look and feel so that the whole application is cohesive.  We do not want a user to have to search around looking for a button because they expect it to be one color when it is another.
 
 ## Fonts:  
