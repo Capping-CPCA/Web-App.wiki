@@ -36,7 +36,7 @@ To make sure that interacting with the buttons looks the same across the applica
 |           Element          |         Class         |
 |:--------------------------:|:---------------------:|
 | Submit/Create/Back Buttons | cpca                  |
-| Secondary Grey Buttons     | btn-secondary         |
+| Secondary Grey Buttons (Print)     | btn-secondary         |
 | Secondary White Buttons    | btn-outline-secondary |
 | Delete Buttons             | btn-outline-danger    |
 
