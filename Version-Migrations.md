@@ -1,6 +1,6 @@
 # Migrating Between Versions
 
-### v0.1.x ➡️ v0.2
+### v0.1.x → v0.2
 
 The `core/database/db_config.ini` file no longer exists and has been moved to the `config.ini` file. The new file is structured as follows:
 
@@ -21,7 +21,17 @@ port = 389
 user_domain = @thecpca.com
 ```
 
-### v0.3.1 ➡️ v0.3.2
+Uncomment this line in your `php.ini` file configuration
+
+```ini
+...
+extension=php_ldap.dll          ;uncomment this line 
+...
+```
+
+Also copy PHP's `libsasl.dll` into Apache's `bin/` directory. **After you do this, make sure to restart your server.**
+
+### v0.3.1 → v0.3.2
 
 The `Role.php` class has changed it's constant variables to implement a different permission system. If you did not log out before you updated to the new version you still have an old role set in your session. If you get the error `redirected you too many times.` then you have an old/invalid role. 
 
