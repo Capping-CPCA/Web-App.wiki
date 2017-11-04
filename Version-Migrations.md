@@ -20,9 +20,8 @@ host = 10.11.12.27
 port = 389
 user_domain = @thecpca.com
 
-**_Windows Configuration_**
-
 ```
+**_Windows Configuration_**
 
 Uncomment this line in your `php.ini` file configuration
 
@@ -35,6 +34,7 @@ extension=php_ldap.dll          ;uncomment this line
 Also copy PHP's `libsasl.dll` into Apache's `bin/` directory. **After you do this, make sure to restart your server.**
 
 **_GNU/Linux Configuration_**
+
 Any devs on Linux will have to perform a workaround. If you're doing a pull request, **make sure to change the login.php file back to normal**. You'll have to use the old login page, just replace the login code on login.php with the code below.
 
 ```php
