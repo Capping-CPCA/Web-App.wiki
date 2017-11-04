@@ -19,6 +19,9 @@ dbname = New_DB
 host = 10.11.12.27
 port = 389
 user_domain = @thecpca.com
+
+**_Windows Configuration_**
+
 ```
 
 Uncomment this line in your `php.ini` file configuration
@@ -30,6 +33,46 @@ extension=php_ldap.dll          ;uncomment this line
 ```
 
 Also copy PHP's `libsasl.dll` into Apache's `bin/` directory. **After you do this, make sure to restart your server.**
+
+**_GNU/Linux Configuration_**
+Any devs on Linux will have to perform a workaround. If you're doing a pull request, **make sure to change the login.php file back to normal**. You'll have to use the old login page, just replace the login code on login.php with the code below.
+
+```php
+<?php
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $_SESSION['username'] = $_POST['username'];
+    $_SESSION['role'] = Role::Superuser;
+    header('Location: ' . BASEURL . '/dashboard');
+    die();
+} else if (isset($_SESSION['username'])) {
+    header('Location: ' . BASEURL . '/dashboard');
+}
+
+$hideMenu = true;
+include('header.php');
+
+?>
+
+<div class="page-wrapper">
+    <div class="jumbotron form-wrapper">
+        <form class="form" method="post" action="/login">
+            <label for="username">Username</label>
+            <input class="form-control username" type="text" name="username">
+            <label for="password">Password</label>
+            <input class="form-control password" type="password" name="password">
+            <div class="form-footer submit">
+                <button type="submit" class="btn cpca">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<?php
+
+include('footer.php');
+
+```
 
 ### v0.3.1 → v0.3.2 and higher
 
