@@ -82,7 +82,7 @@ The file looks like this:
 ; for the database connection
 
 [connection_settings]
-host = 10.11.12.34
+host = 10.11.12.33
 port = 5432
 user = postgres
 pass = [Actual Password]
@@ -98,7 +98,7 @@ The configuration file is located in the base directory and named `config.ini`. 
 ; for the system
 
 [database]
-host = 10.11.12.33
+host = 10.11.12.34 
 port = 5432
 user = postgres
 pass = [Actual Password]
