@@ -1,8 +1,6 @@
 |         IP Address        |        Use        | Server Verison | Current Code Version | Newest Database? |
 |:-------------------------:|:-----------------:|:--------------:|:--------------------:|:----------------:|
-| 10.11.12.20 & 10.11.12.23 |  2012 Dev Server  |      2012      |        v0.3.0        |     no    |
-| 10.11.12.28 & 10.11.12.29 | 2012 Test Servers |      2012      |        v0.1.5        |     no    |
-|        10.11.12.32        |  2008 Dev Server  |      2008      |                      |     no    |
+|        10.11.12.32        |  2008 Dev Server  |      2008      |        no              |     no    |
 | 10.11.12.33 | Main Test Server |      2008      |        v0.4.0        |    no     |
 |        10.11.12.34        | Main Test Server | 2008 | v0.6.1 |    yes    |
 
