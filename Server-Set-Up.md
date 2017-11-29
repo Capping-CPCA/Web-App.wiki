@@ -108,4 +108,12 @@ dbname = PEP_DB
 host = 10.11.12.27
 port = 389
 user_domain = @thecpca.com
+
+[survey]
+database = Actual
+username = postgres
+password = [Actual Password]
+address = 10.11.12.24
+googleEmail = [Actual Email]
+googlePassword = [Actual Password]
 ```
