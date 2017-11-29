@@ -1,8 +1,8 @@
 |         IP Address        |        Use        | Server Verison | Current Code Version | Newest Database? |
 |:-------------------------:|:-----------------:|:--------------:|:--------------------:|:----------------:|
 |        10.11.12.32        |  2008 Dev Server  |      2008      |        no              |     no    |
-| 10.11.12.33 | Main Test Server |      2008      |        v0.4.0        |    no     |
-|        10.11.12.34        | Main Test Server | 2008 | v0.7.1 |    yes    |
+| 10.11.12.33 | Main Test Server |      2008      |        v0.7.1        |    yes     |
+|        10.11.12.34        | Main Test Server | 2008 | v0.7.1 |    no    |
 
 The Main Test Servers are updated once a week on Wednesday Nights for testing to begin.  All of the other servers are updated whenever necessary or at the discretion of the deployment team.
 
